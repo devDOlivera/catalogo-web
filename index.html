@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Catálogo web con WhatsApp</title>
+<meta name="claude:search" content="Catálogo web de una tienda de ropa con carrito que arma el pedido y lo envía como mensaje de WhatsApp. El cliente busca, filtra por categoría, elige talle, color y cantidad. Incluye un panel de administración para agregar, editar y eliminar productos y configurar nombre, logo, color y número de la tienda. Estilo minimalista, blanco con un color de acento, parecido a una tienda online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#tienda" id="brand"><span class="logo" id="logo">B</span><span id="storeName">Tienda</span></a>
+    <label class="search" id="searchBox">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar productos" autocomplete="off" aria-label="Buscar productos">
+    </label>
+    <a class="iconbtn" href="#admin" id="adminLink" title="Administración" aria-label="Administración">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    </a>
+    <button class="iconbtn" id="cartBtn" data-action="cart-open" aria-label="Abrir carrito">
+      <svg class="i" viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="hide-s">Carrito</span><span class="badge" id="cartCount"></span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="view"><p class="empty">Cargando catálogo…</p></main>
+
+<footer><div class="wrap"><span id="footName"></span><span>Pedidos por WhatsApp · <a href="#admin">Administrar</a></span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+  <div class="dh"><h2>Tu pedido</h2><button class="iconbtn" id="closeCart" data-action="cart-close" aria-label="Cerrar carrito"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="db" id="cartLines"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Orden de carga: cada archivo usa lo definido por los anteriores. -->
+<script src="js/config.js"></script>
+<script src="js/core/html.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/events.js"></script>
+<script src="js/data/model.js"></script>
+<script src="js/data/local-backend.js"></script>
+<script src="js/data/supabase-backend.js"></script>
+<script src="js/data/store.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/garment-art.js"></script>
+<script src="js/data/cart.js"></script>
+<script src="js/views/catalog.js"></script>
+<script src="js/views/product.js"></script>
+<script src="js/views/cart-drawer.js"></script>
+<script src="js/views/admin.js"></script>
+<script src="js/views/admin-products.js"></script>
+<script src="js/views/admin-settings.js"></script>
+<script src="js/router.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
