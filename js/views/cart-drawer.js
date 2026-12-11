@@ -26,7 +26,8 @@
 
   function lineTemplate(line, index) {
     const tone = line.product.colors.find((c) => c.n === line.color)?.h || line.product.tone;
-    const options = [line.size && `Talle ${line.size}`, line.color].filter(Boolean).join(' · ');
+    const variantLabel = App.store.variantLabel(line.product.category);
+    const options = [line.size && `${variantLabel} ${line.size}`, line.color].filter(Boolean).join(' · ');
     return html`
       <div class="line">
         <div class="ph" ${mediaBackground(line.product, tone)}>${productMedia(line.product, tone)}</div>

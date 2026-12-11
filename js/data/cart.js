@@ -96,7 +96,8 @@
       const items = cart.items();
 
       const itemLines = items.map((l) => {
-        const options = [l.size && `Talle ${l.size}`, l.color && `Color ${l.color}`].filter(Boolean).join(', ');
+        const variantLabel = App.store.variantLabel(l.product.category);
+        const options = [l.size && `${variantLabel} ${l.size}`, l.color && `Color ${l.color}`].filter(Boolean).join(', ');
         return `• ${l.qty} x ${l.product.name}${options ? ` (${options})` : ''}: ${money(l.product.price * l.qty)}`;
       });
 

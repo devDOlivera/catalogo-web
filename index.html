@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Catálogo web con WhatsApp</title>
-<meta name="claude:search" content="Catálogo web de una tienda de ropa con carrito que arma el pedido y lo envía como mensaje de WhatsApp. El cliente busca, filtra por categoría, elige talle, color y cantidad. Incluye un panel de administración para agregar, editar y eliminar productos y configurar nombre, logo, color y número de la tienda. Estilo minimalista, blanco con un color de acento, parecido a una tienda online.">
+<meta name="claude:search" content="Catálogo web para cualquier comercio con carrito que arma el pedido y lo envía como mensaje de WhatsApp. El cliente busca, filtra por categoría, elige variante, color y cantidad. Incluye un panel de administración para gestionar productos y categorías y configurar nombre, logo, color y número de la tienda. Estilo minimalista, blanco con un color de acento, parecido a una tienda online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,11 @@
 
 <main class="wrap" id="view"><p class="empty">Cargando catálogo…</p></main>
 
-<footer><div class="wrap"><span id="footName"></span><span>Pedidos por WhatsApp · <a href="#admin">Administrar</a></span></div></footer>
+<footer>
+  <div class="wrap"><span id="footName"></span><span>Pedidos por WhatsApp · <a href="#admin">Administrar</a></span></div>
+  <!-- Firma del desarrollador. Es fija: no depende de los ajustes de cada comercio. -->
+  <div class="wrap signature"><a class="jesko" href="https://www.instagram.com/jesko.tech/" target="_blank" rel="noopener noreferrer" aria-label="Hecho por JESKO (Instagram)">Hecho por <svg class="jesko-mark" viewBox="80 75 425 440" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M495,274 L492,275 L484,281 L473,287 L451,302 L448,303 L440,309 L429,315 L415,325 L412,326 L404,332 L401,333 L393,339 L390,340 L379,348 L367,355 L359,362 L347,382 L340,390 L339,390 L333,396 L325,401 L309,407 L305,407 L304,408 L285,408 L284,407 L281,407 L280,406 L277,406 L271,404 L263,400 L257,396 L243,382 L236,371 L228,362 L220,357 L211,354 L206,354 L205,353 L90,353 L90,355 L92,361 L101,377 L113,392 L115,396 L133,419 L135,423 L147,438 L149,442 L161,458 L178,475 L199,489 L209,494 L211,494 L214,496 L216,496 L225,500 L228,500 L233,502 L237,502 L238,503 L242,503 L243,504 L250,504 L251,505 L335,505 L336,504 L351,503 L356,501 L364,500 L379,495 L382,493 L384,493 L399,486 L401,484 L406,482 L417,475 L429,466 L447,449 L458,436 L469,420 L483,393 L490,372 L491,364 L492,363 L492,358 L493,357 L493,352 L494,351 L494,342 L495,341Z M495,139 L485,144 L480,148 L459,160 L446,169 L425,181 L417,187 L414,188 L394,201 L391,202 L386,206 L378,210 L373,214 L370,215 L362,221 L348,229 L341,236 L336,247 L336,349 L348,341 L356,337 L364,331 L367,330 L403,306 L406,305 L428,290 L431,289 L439,283 L442,282 L450,276 L461,270 L472,262 L475,261 L488,252 L495,243Z M495,85 L332,85 L331,86 L326,86 L320,88 L308,95 L253,144 L192,196 L189,200 L340,200 L341,199 L348,199 L349,198 L355,197 L376,186 L389,177 L397,173 L410,164 L418,160 L452,138 L457,136 L465,130 L481,121 L490,112 L493,106 L494,99 L495,98Z"/></svg><b>JESKO</b></a></div>
+</footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
@@ -61,6 +65,7 @@
 <script src="js/views/cart-drawer.js"></script>
 <script src="js/views/admin.js"></script>
 <script src="js/views/admin-products.js"></script>
+<script src="js/views/admin-categories.js"></script>
 <script src="js/views/admin-settings.js"></script>
 <script src="js/router.js"></script>
 <script src="js/main.js"></script>

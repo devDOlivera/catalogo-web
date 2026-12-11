@@ -1,5 +1,6 @@
 /**
- * Detalle de un producto: foto, precio, descripción, color, talle, cantidad y botón de compra.
+ * Detalle de un producto: foto, precio, descripción, color, variante (talle, tamaño...),
+ * cantidad y botón de compra. El nombre de la variante lo define la categoría.
  */
 (() => {
   'use strict';
@@ -24,7 +25,7 @@
     return 'Stock disponible';
   }
 
-  function optionsBlock(product) {
+  function optionsBlock(product, variantLabel) {
     const colors = product.colors.length ? html`
       <div class="opt">
         <label class="t">Color: <span class="sel-value">${selection.color}</span></label>
@@ -34,7 +35,7 @@
       </div>` : '';
     const sizes = product.sizes.length ? html`
       <div class="opt">
-        <label class="t">Talle</label>
+        <label class="t">${variantLabel}</label>
         <div class="opts">${product.sizes.map((s) => html`
           <button class="o" data-action="product-size" data-value="${s}" aria-pressed="${s === selection.size}">${s}</button>`)}</div>
       </div>` : '';
@@ -55,11 +56,12 @@
     }
 
     const tone = colorHex(product, selection.color);
+    const variantLabel = App.store.variantLabel(product.category);
     const outOfStock = product.stock <= 0;
     const needsSize = product.sizes.length > 0 && !selection.size;
     let buttonLabel = 'Agregar al carrito';
     if (outOfStock) buttonLabel = 'Sin stock';
-    else if (needsSize) buttonLabel = 'Elegí un talle';
+    else if (needsSize) buttonLabel = `Elegí ${variantLabel.toLowerCase()}`;
 
     render(view, html`
       <a class="back" href="#tienda">${icons.back} Volver al catálogo</a>
@@ -70,7 +72,7 @@
           <h1>${product.name}</h1>
           <div class="price"><b>${money(product.price)}</b>${product.oldPrice > product.price ? html`<s>${money(product.oldPrice)}</s>` : ''}</div>
           <p class="desc">${product.desc}</p>
-          ${optionsBlock(product)}
+          ${optionsBlock(product, variantLabel)}
           <div class="buy">
             <div class="qty">
               <button data-action="product-qty" data-delta="-1" aria-label="Restar">−</button>
@@ -82,7 +84,7 @@
           <div class="stock">${stockText(product.stock)}</div>
           <div class="facts">
             <div><span>Categoría</span>${product.category || '-'}</div>
-            <div><span>Talles</span>${product.sizes.join(', ') || 'Único'}</div>
+            ${product.sizes.length ? html`<div><span>${variantLabel}</span>${product.sizes.join(', ')}</div>` : ''}
             <div><span>Forma de compra</span>Pedido por WhatsApp</div>
           </div>
         </div>

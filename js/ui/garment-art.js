@@ -1,6 +1,6 @@
 /**
- * Imagen de un producto: la foto si existe o, si no, una ilustración de la prenda
- * dibujada en SVG con el color del producto.
+ * Imagen de un producto: la foto si existe o, si no, una ilustración genérica
+ * (caja, bolsa, botella, taza o prendas) dibujada en SVG con el color del producto.
  */
 (() => {
   'use strict';
@@ -11,6 +11,23 @@
 
   /** Siluetas en un lienzo de 200 x 250. La primera es el cuerpo; las demás, detalles más oscuros. */
   const SHAPES = {
+    caja: [
+      'M50 112 L130 132 L130 212 L50 192Z',
+      'M130 132 L162 110 L162 190 L130 212Z',
+      'M50 112 L82 90 L162 110 L130 132Z'
+    ],
+    bolsa: [
+      'M45 92 L155 92 L165 214 L35 214Z',
+      'M75 92 Q75 44 100 44 Q125 44 125 92 L115 92 Q115 56 100 56 Q85 56 85 92Z'
+    ],
+    botella: [
+      'M88 30 L112 30 L112 64 Q140 80 140 110 L140 205 Q140 214 131 214 L69 214 Q60 214 60 205 L60 110 Q60 80 88 64Z',
+      'M60 130 L140 130 L140 176 L60 176Z'
+    ],
+    taza: [
+      'M50 92 L140 92 L134 200 Q132 212 120 212 L70 212 Q58 212 56 200Z',
+      'M139 110 Q172 110 170 140 Q168 170 135 172 L136 158 Q156 156 157 140 Q158 124 138 124Z'
+    ],
     remera: ['M72 52 L46 62 L22 100 L46 116 L60 102 L60 210 L140 210 L140 102 L154 116 L178 100 L154 62 L128 52 Q100 74 72 52Z'],
     buzo: [
       'M72 50 L46 60 L34 130 L30 190 L52 192 L60 120 L60 210 L140 210 L140 120 L148 192 L170 190 L166 130 L154 60 L128 50 Q100 72 72 50Z',
@@ -28,17 +45,18 @@
 
   /** Nombres para el selector del formulario. */
   const SHAPE_LABELS = {
+    caja: 'Caja / producto', bolsa: 'Bolsa', botella: 'Botella', taza: 'Taza',
     remera: 'Remera', buzo: 'Buzo', campera: 'Campera',
     pantalon: 'Pantalón', vestido: 'Vestido', gorra: 'Gorra / accesorio'
   };
 
   let gradientCounter = 0;
 
-  /** SVG de la prenda. El color se valida, así que el SVG es seguro. */
+  /** SVG del dibujo. El color se valida, así que el SVG es seguro. */
   function garmentSvg(shape, tone) {
     const color = safeColor(tone);
     const gradientId = `shade-${++gradientCounter}`;
-    const parts = SHAPES[shape] || SHAPES.remera;
+    const parts = SHAPES[shape] || SHAPES.caja;
 
     const layers = parts.map((path, index) => `
       <path d="${path}" fill="${color}" stroke="#000" stroke-opacity=".1" stroke-width="1.2"/>

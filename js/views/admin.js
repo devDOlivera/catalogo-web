@@ -1,6 +1,6 @@
 /**
- * Panel de administración: inicio de sesión y pestañas (Productos / Ajustes).
- * El contenido de cada pestaña está en admin-products.js y admin-settings.js.
+ * Panel de administración: inicio de sesión y pestañas (Productos / Categorías / Ajustes).
+ * El contenido de cada pestaña está en admin-products.js, admin-categories.js y admin-settings.js.
  */
 (() => {
   'use strict';
@@ -12,6 +12,7 @@
 
   const TABS = [
     { id: 'productos', label: 'Productos' },
+    { id: 'categorias', label: 'Categorías' },
     { id: 'ajustes', label: 'Ajustes de la tienda' }
   ];
   const state = { tab: 'productos' };
@@ -50,14 +51,19 @@
       </section>`);
 
     const body = $('#admBody');
-    if (state.tab === 'ajustes') App.views.adminSettings.show(body);
-    else App.views.adminProducts.show(body);
+    const tabViews = {
+      productos: App.views.adminProducts,
+      categorias: App.views.adminCategories,
+      ajustes: App.views.adminSettings
+    };
+    (tabViews[state.tab] || App.views.adminProducts).show(body);
   }
 
   App.events.on('click', {
     'admin-tab': (button) => {
       state.tab = button.dataset.tab;
       App.views.adminProducts.closeForm();
+      App.views.adminCategories.reset();
       show();
     },
     'admin-logout': async () => {

@@ -13,10 +13,11 @@
   const { blankProduct, LIMITS } = App.model;
 
   const PHOTO_MAX_SIDE = 900;
-  const SIZE_PRESETS = [
+  const VARIANT_PRESETS = [
     { label: 'XS a XXL', value: 'XS, S, M, L, XL, XXL' },
     { label: '36 a 46', value: '36, 38, 40, 42, 44, 46' },
-    { label: 'Sin talles', value: '' }
+    { label: 'Chico, mediano, grande', value: 'Chico, Mediano, Grande' },
+    { label: 'Sin variantes', value: '' }
   ];
 
   /** query: texto de búsqueda. draft: producto que se está editando, o null si se ve el listado. */
@@ -77,7 +78,8 @@
   }
 
   function formTemplate(p) {
-    const categories = [...new Set(App.store.getProducts().map((x) => x.category).filter(Boolean))];
+    const categories = App.store.getCategories();
+    const variantLabel = App.store.variantLabel(p.category);
     return html`
       <form class="panel" id="pform" novalidate>
         <div class="ahead"><b>${p.id ? 'Editar producto' : 'Nuevo producto'}</b>
@@ -94,16 +96,19 @@
             </div>
             <div class="row2">
               <div class="field"><label for="f-cat">Categoría</label>
-                <input id="f-cat" list="catlist" value="${p.category}" maxlength="${LIMITS.category}">
-                <datalist id="catlist">${categories.map((c) => html`<option value="${c}">`)}</datalist></div>
+                <select id="f-cat">
+                  <option value="">Sin categoría</option>
+                  ${categories.map((c) => html`<option value="${c.name}" ${c.name === p.category ? 'selected' : ''}>${c.name}</option>`)}
+                </select>
+                <p class="note">Las categorías se crean y editan en la pestaña Categorías.</p></div>
               <div class="field"><label for="f-stock">Stock</label>
                 <input id="f-stock" type="number" min="0" value="${p.stock}"></div>
             </div>
             <div class="field"><label for="f-desc">Descripción</label>
               <textarea id="f-desc" rows="4" maxlength="${LIMITS.desc}">${p.desc}</textarea></div>
-            <div class="field"><label for="f-sizes">Talles (separados por coma, vacío si no aplica)</label>
+            <div class="field"><label for="f-sizes"><span id="f-variant-label">${variantLabel}</span> (variantes separadas por coma, vacío si no aplica)</label>
               <input id="f-sizes" value="${p.sizes.join(', ')}" placeholder="S, M, L, XL">
-              <div class="opts">${SIZE_PRESETS.map((s) =>
+              <div class="opts">${VARIANT_PRESETS.map((s) =>
                 html`<button type="button" class="o" data-action="size-preset" data-value="${s.value}">${s.label}</button>`)}</div></div>
             <div class="field"><label>Colores (opcional)</label>
               <div class="colors" id="f-colors">${p.colors.map(colorRow)}</div>
@@ -115,7 +120,7 @@
             <label class="upl" for="f-img" ${mediaBackground(p)}>${productMedia(p)}<span>${p.img ? 'Cambiar foto' : 'Subir foto'}</span></label>
             <input type="file" id="f-img" accept="image/*" hidden>
             ${p.img ? html`<button type="button" class="btn ghost" data-action="image-remove">Quitar foto</button>` : ''}
-            <div class="field"><label for="f-shape">Ilustración si no hay foto</label>
+            <div class="field"><label for="f-shape">Dibujo si no hay foto</label>
               <select id="f-shape">${Object.entries(SHAPE_LABELS).map(([value, label]) =>
                 html`<option value="${value}" ${p.shape === value ? 'selected' : ''}>${label}</option>`)}</select></div>
             <p class="note">La foto se achica automáticamente. Formato vertical 4:5 queda mejor.</p>
@@ -234,6 +239,8 @@
       }
       rerender();
     },
+    // El nombre de las variantes cambia según la categoría elegida.
+    'f-cat': (select) => { $('#f-variant-label').textContent = App.store.variantLabel(select.value); },
     'f-shape': () => {
       if (state.draft.img) return; // con foto, la ilustración no se ve
       readForm();

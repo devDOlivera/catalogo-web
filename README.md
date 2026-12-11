@@ -5,10 +5,17 @@ Es HTML, CSS y JavaScript sin frameworks: no hay que instalar ni compilar nada.
 
 ## Qué incluye
 - **Tienda**: búsqueda, categorías, orden por precio o novedad, etiquetas de descuento y "sin stock".
-- **Detalle de producto**: descripción, talles y colores opcionales, cantidad con límite de stock.
+  Sirve para cualquier rubro: ropa, comida, bebidas, librería, regalería, etc.
+- **Detalle de producto**: descripción, variantes (talles, tamaños, medidas...), colores, cantidad con límite de stock.
 - **Carrito**: nombre del cliente, envío o retiro, dirección, nota y botón que abre WhatsApp con el pedido escrito.
-- **Administración** (`tusitio.com/#admin`): alta, edición y baja de productos con foto, talles, colores, stock, visible u oculto y destacado.
-- **Ajustes**: nombre, frase, logo, color principal, número de WhatsApp, moneda, envío y retiro, copia de seguridad.
+- **Administración** (`tusitio.com/#admin`):
+  - **Productos**: alta, edición y baja, con foto (o un dibujo genérico), variantes, colores, stock, visible u oculto y destacado.
+  - **Categorías**: crear, renombrar, ordenar y eliminar. Cada categoría define cómo se llaman sus variantes
+    (por ejemplo "Talle" en Remeras y "Tamaño" en Bebidas). Al renombrar, los productos se actualizan solos;
+    al eliminar, sus productos quedan "Sin categoría".
+  - **Ajustes**: nombre, frase, logo, color principal, número de WhatsApp, moneda, envío y retiro, copia de seguridad.
+- **Firma**: "Hecho por JESKO" con el símbolo, al pie de todas las páginas. Es fija (está en `index.html`)
+  y no la cambia el comercio desde el panel.
 
 ## Estructura del código
 
@@ -42,6 +49,7 @@ js/
     cart-drawer.js            panel del carrito y botón de WhatsApp
     admin.js                  login y pestañas del panel
     admin-products.js         listado y formulario de productos
+    admin-categories.js       crear, renombrar, ordenar y eliminar categorías
     admin-settings.js         ajustes de la tienda y copias de seguridad
   router.js                   qué pantalla mostrar según la dirección (#admin, #p-123)
   main.js                     arranque
@@ -69,6 +77,12 @@ supabase/
 2. `data/supabase-backend.js`: sumalo en `toRow` y `fromRow` (y la columna en `schema.sql`).
 3. `views/admin-products.js`: un campo en `formTemplate` y su lectura en `readForm`.
 4. `views/product.js`: mostralo en el bloque `facts`.
+
+### Dónde se guardan las categorías
+Dentro de los ajustes de la tienda (`settings.categories`), como una lista ordenada de
+`{ name, variantLabel }`. Cada producto guarda el nombre de su categoría. Por eso no hizo falta
+cambiar la base de datos. Si una tienda ya tenía productos antes de existir esta lista, sus
+categorías aparecen igual (tomadas de los productos) y se guardan la primera vez que se edita una.
 
 ## Seguridad
 - **Permisos en la base de datos**: solo los usuarios de la tabla `admins` pueden crear, editar o borrar,

@@ -46,7 +46,10 @@
   function show() {
     const settings = App.store.getSettings();
     const visible = App.store.getProducts().filter((p) => p.active);
-    const categories = [ALL, ...new Set(visible.map((p) => p.category).filter(Boolean))];
+    // Las categorías salen en el orden definido por el admin, y solo si tienen productos visibles.
+    const categories = [ALL, ...App.store.getCategories()
+      .map((c) => c.name)
+      .filter((name) => visible.some((p) => p.category === name))];
     if (!categories.includes(state.category)) state.category = ALL;
 
     const query = state.query.trim().toLowerCase();

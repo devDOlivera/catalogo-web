@@ -67,6 +67,8 @@
     edit: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'),
     trash: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'),
     back: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'),
+    up: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>'),
+    down: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'),
     plus: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'),
     search: trusted('<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'),
     whatsapp: trusted('<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.2 4.2 4.5 4.8l1.2-1.2 1.8.9c-.3 1.2-1.3 1.8-2.4 1.6-3.1-.6-5.7-3.2-6.1-6.3-.1-1 .6-1.9 1.6-2.2l.9 1.8z"/></svg>')
